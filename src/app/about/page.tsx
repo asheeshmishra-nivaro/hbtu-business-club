@@ -66,8 +66,8 @@ export default function AboutPage() {
             <Navbar />
 
             {/* High-Impact Header */}
-            <section className="pt-64 pb-24 bg-section-bg border-b border-border relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none">
+            <section className="pt-40 md:pt-64 pb-16 md:pb-24 bg-section-bg border-b border-border relative overflow-hidden text-center lg:text-left">
+                <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none hidden lg:block">
                     <svg viewBox="0 0 100 100" className="w-full h-full">
                         <circle cx="100" cy="0" r="80" fill="none" stroke="currentColor" strokeWidth="0.1" />
                         <circle cx="100" cy="0" r="60" fill="none" stroke="currentColor" strokeWidth="0.1" />
@@ -79,12 +79,12 @@ export default function AboutPage() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="flex items-center gap-4 mb-8">
+                        <div className="flex items-center justify-center lg:justify-start gap-4 mb-6 md:mb-8">
                             <Zap size={20} className="text-accent fill-accent" />
                             <span className="text-meta">Strategic Blueprint</span>
                         </div>
-                        <h1 className="mb-8 uppercase font-black text-6xl md:text-8xl leading-none tracking-tighter">THE MISSION <br /><span className="text-accent">DYNAMICS.</span></h1>
-                        <p className="text-2xl font-bold text-text-secondary max-w-2xl leading-relaxed mt-8">
+                        <h1 className="mb-6 md:mb-8 uppercase font-black tracking-tighter">THE MISSION <br /><span className="text-accent">DYNAMICS.</span></h1>
+                        <p className="max-w-2xl mx-auto lg:mx-0 leading-relaxed mt-6 md:mt-8 px-4 md:px-0">
                             Developing technical depth and strategic acumen through structured institutional governance at HBTU.
                         </p>
                     </motion.div>
@@ -92,21 +92,21 @@ export default function AboutPage() {
             </section>
 
             {/* Dynamic Stats Row - Controlled Counting */}
-            <section className="py-24 bg-white border-b border-border">
+            <section className="py-16 md:py-24 bg-white border-b border-border">
                 <div className="container-max">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-16">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-16">
                         {stats.map(s => (
                             <motion.div
                                 key={s.label}
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
-                                className="group"
+                                className="group text-center sm:text-left"
                             >
-                                <p className="text-6xl md:text-7xl font-black text-foreground mb-4 font-outfit group-hover:text-accent transition-colors duration-500 tracking-tighter">
+                                <p className="text-4xl md:text-7xl font-black text-foreground mb-2 md:mb-4 font-outfit group-hover:text-accent transition-colors duration-500 tracking-tighter">
                                     <DynamicCounter value={s.value} />
                                 </p>
-                                <p className="text-meta font-black opacity-40 uppercase tracking-[0.2em]">{s.label}</p>
+                                <p className="text-[10px] md:text-meta font-black opacity-40 uppercase tracking-[0.2em]">{s.label}</p>
                             </motion.div>
                         ))}
                     </div>

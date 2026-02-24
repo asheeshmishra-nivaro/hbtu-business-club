@@ -8,47 +8,19 @@
   --accent: #2563EB;
   --accent-hover: #1D4ED8;
   --border-color: #E2E8F0;
-  --nav-height: 90px;
+  --nav-height: 80px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-section-bg: var(--section-bg);
-  --color-foreground: var(--foreground);
-  --color-text-secondary: var(--text-secondary);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-border: var(--border-color);
-  --font-outfit: var(--font-outfit), "Outfit", sans-serif;
-  --font-jakarta: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 90px;
+  }
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-jakarta);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-/* Dynamic Container */
-.container-max {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-.section-padding {
-  padding-top: 120px;
-  padding-bottom: 120px;
-}
-
-/* Improved Typography Scale (Outfit for Headings) */
+/* Fluid Typography Scale (Outfit for Headings) */
 h1 {
   font-family: var(--font-outfit);
-  font-size: 64px;
+  font-size: clamp(2.25rem, 8vw, 4rem);
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -57,7 +29,7 @@ h1 {
 
 h2 {
   font-family: var(--font-outfit);
-  font-size: 44px;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -66,7 +38,7 @@ h2 {
 
 h3 {
   font-family: var(--font-outfit);
-  font-size: 24px;
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -74,7 +46,7 @@ h3 {
 
 p {
   font-family: var(--font-jakarta);
-  font-size: 18px;
+  font-size: clamp(1rem, 2vw, 1.125rem);
   font-weight: 500;
   color: var(--text-secondary);
   line-height: 1.7;
@@ -82,11 +54,36 @@ p {
 
 .text-meta {
   font-family: var(--font-outfit);
-  font-size: 13px;
+  font-size: clamp(10px, 1.5vw, 13px);
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-weight: 900;
+}
+
+/* Dynamic Container */
+.container-max {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .container-max {
+    padding: 0 40px;
+  }
+}
+
+.section-padding {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
 }
 
 /* Premium UI Elements */
@@ -95,13 +92,22 @@ p {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 12px;
-  padding: 20px 48px;
+  font-size: 11px;
+  padding: 16px 32px;
   border-radius: 100px;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .premium-btn {
+    width: auto;
+    font-size: 12px;
+    padding: 20px 48px;
+  }
 }
 
 .premium-btn-primary {

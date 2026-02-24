@@ -23,8 +23,8 @@ export default function CommitteePage() {
             <Navbar />
 
             {/* Premium Header */}
-            <section className="pt-64 pb-24 bg-section-bg border-b border-border relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none">
+            <section className="pt-40 md:pt-64 pb-16 md:pb-24 bg-section-bg border-b border-border relative overflow-hidden text-center lg:text-left">
+                <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none hidden lg:block">
                     <div className="w-[800px] h-[800px] border-[1px] border-accent rounded-full -mr-96 -mt-96" />
                 </div>
 
@@ -34,12 +34,12 @@ export default function CommitteePage() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="flex items-center gap-4 mb-8">
+                        <div className="flex items-center justify-center lg:justify-start gap-4 mb-6 md:mb-8">
                             <Zap size={20} className="text-accent fill-accent" />
                             <span className="text-meta">Official Registry 2025–26</span>
                         </div>
-                        <h1 className="mb-6 uppercase font-outfit text-6xl md:text-8xl leading-none tracking-tighter">The Executive <br /><span className="text-accent">Council.</span></h1>
-                        <p className="text-2xl font-semibold text-text-secondary max-w-2xl leading-relaxed">
+                        <h1 className="mb-6 uppercase tracking-tighter">The Executive <br /><span className="text-accent">Council.</span></h1>
+                        <p className="max-w-2xl mx-auto lg:mx-0 leading-relaxed px-4 md:px-0">
                             The core institutional body responsible for governance, strategic alignment, and the execution of the Business Club mission.
                         </p>
                     </motion.div>
@@ -49,7 +49,7 @@ export default function CommitteePage() {
             {/* Dynamic Grid */}
             <section className="section-padding bg-white relative">
                 <div className="container-max">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
                         {leadership.map((member, index) => (
                             <motion.div
                                 key={member.name}
@@ -57,11 +57,11 @@ export default function CommitteePage() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.05, duration: 0.6 }}
-                                className={`dynamic-card flex flex-col group ${member.isExecutive ? 'border-t-4 border-t-accent shadow-xl shadow-accent/5 scale-102 z-10' : ''}`}
+                                className={`dynamic-card flex flex-col group p-8 md:p-10 ${member.isExecutive ? 'border-t-4 border-t-accent shadow-xl shadow-accent/5 hover:scale-[1.02] transition-transform z-10' : ''}`}
                             >
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center border transition-all duration-500 ${member.isExecutive ? 'bg-accent text-white border-accent shadow-xl shadow-accent/30' : 'bg-section-bg text-text-secondary border-border group-hover:bg-accent group-hover:text-white group-hover:border-accent'}`}>
-                                        <User size={member.isExecutive ? 30 : 24} />
+                                <div className="flex justify-between items-start mb-8 md:mb-10">
+                                    <div className={`w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl flex items-center justify-center border transition-all duration-500 ${member.isExecutive ? 'bg-accent text-white border-accent shadow-xl shadow-accent/30' : 'bg-section-bg text-text-secondary border-border group-hover:bg-accent group-hover:text-white group-hover:border-accent'}`}>
+                                        <User size={member.isExecutive ? 28 : 22} />
                                     </div>
                                     <div className="flex gap-4 pt-2">
                                         <Linkedin size={18} className="text-text-secondary/30 hover:text-accent transition-colors cursor-pointer" />
